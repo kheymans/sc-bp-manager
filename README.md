@@ -8,9 +8,9 @@ Star Citizen blueprint manager in the style of the in-game Fabrication Kiosk. It
 - **All 1,633 blueprints** of game 4.10.3 (Star Citizen Wiki API, datamined): slots, materials and amounts, craft time, tier, unlocking missions and their chance, dismantle returns.
 - **Quality → stats**: set the quality per slot (or Best/Worst/presets) and the Statistics table shows Base, Enhanced and Delta like the kiosk. Unpublished effects are shown as unknown, not guessed.
 - **Wanted list** with the missions that unlock each blueprint and a combined shopping list.
-- **Materials** tab: every material and which of your blueprints use it.
+- **Materials** tab: every material and which of your blueprints use it. **Where to mine this material** lists planets, moons and belts with published spawn/occurrence percentages (wiki commodities data, never guessed).
 
-Data is stored in `~/.config/bp-manager/bp-database.json`. Nothing leaves the PC except item images, which load from the wiki's image hosts.
+Data is stored in `~/.config/bp-manager/bp-database.json`. Item pictures are bundled into the AppImage at build time and loaded from disk; the running app does not fetch images from the network.
 
 ## Run and build
 
@@ -41,6 +41,12 @@ Missing fields are filled with empty defaults (see `emptyBlueprint` in `core/dat
 ### A material
 Materials are derived from blueprint slots, so add or patch the blueprint's `slots` (`material`, `scu` or `qty`, `minQ`, `mods`). A base stat the importer doesn't know yet goes in `STAT_DEFS` in `scripts/data-update.mjs` (property key, label, getter on the wiki item record, unit).
 
+### Item pictures
+`npm run images:fetch -- --version 4.10.3` downloads and converts pictures into `assets/items/4.10.3/` and writes `data/4.10.3/images.json`. `npm run images:copy` (also part of `npm run build` / `dist:linux`) copies them to `public/items` so the AppImage can load them offline. Prefer a wiki or official shot; in-game kiosk crops go in last, with source `"in-game kiosk screenshot"`, and only when the tile is identified with certainty.
+
+### Mining locations
+`npm run mining:update -- --version 4.10.3` refreshes `data/4.10.3/mining.json` from the wiki commodities API (detail records, so percentages are real). Re-run after a data update if spawn tables changed.
+
 ### A log parser
 1. Create `features/logs/parsers/myThing.ts` exporting a `LogParser` (`id`, `label`, `needle`, `parse(line, file)`, optional `dedupe`).
 2. Add it to `PARSERS` in `features/logs/parsers/index.ts`.
@@ -52,4 +58,6 @@ Add an entry to `TABS` in `app/registry.tsx` (`id`, `label`, `icon`, `List`, opt
 
 ## Sources
 - Blueprint and item data: [Star Citizen Wiki API](https://api.star-citizen.wiki/api/blueprints) ([docs](https://github.com/StarCitizenWiki/API)), game 4.10.3-LIVE.13165946.
+- Item pictures: wiki API / starcitizen.tools (bundled at build time); some owned items may later use in-game kiosk crops.
+- Mining locations and spawn/occurrence percentages: [Wiki commodities API](https://api.star-citizen.wiki/api/commodities).
 - Crafting overview: [Crafting Gameplay Guide](https://api.star-citizen.wiki/comm-links/19652), [Ore quality](https://starcitizen.tools/Ore_quality).

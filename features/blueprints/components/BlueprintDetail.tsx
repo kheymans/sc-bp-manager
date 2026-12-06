@@ -8,6 +8,7 @@ import { formatQty, formatTime } from "@/core/quality";
 import { useUi } from "@/core/uiStore";
 import { useUserStore } from "@/core/userStore";
 import { EmptyState, KButton, SectionBar, TierBadge } from "@/components/kiosk";
+import { ItemImage } from "@/components/kiosk/ItemImage";
 import { GROUP_ICONS } from "@/components/kiosk/icons";
 import { shoppingList, shoppingText } from "@/features/wanted/services/shoppingList";
 import { isOwned } from "../slice";
@@ -39,7 +40,6 @@ function InfoColumn({ b }: { b: Blueprint }) {
   const owned = isOwned(entries, b);
   const wanted = Boolean(entry?.wanted);
   const [copied, setCopied] = useState(false);
-  const [broken, setBroken] = useState(false);
   const g = groupOf(b.type);
   const Icon = GROUP_ICONS[g.id];
 
@@ -54,12 +54,12 @@ function InfoColumn({ b }: { b: Blueprint }) {
     <div className="h-full flex flex-col min-h-0">
       <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-3">
         <div className="relative h-[210px] flex items-center justify-center" style={{ background: "radial-gradient(ellipse 50% 60% at 50% 60%, rgba(111,211,196,0.10), transparent 70%)" }}>
-          {b.image && !broken ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={b.image} alt={b.name} onError={() => setBroken(true)} className="max-h-[200px] max-w-[85%] object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.8)]" />
-          ) : (
-            <Icon size={90} strokeWidth={1} className="text-teal/30" />
-          )}
+          <ItemImage
+            id={b.id}
+            alt={b.name}
+            className="max-h-[200px] max-w-[85%] object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.8)]"
+            fallback={<Icon size={90} strokeWidth={1} className="text-teal/30" />}
+          />
         </div>
 
         <div className="flex items-start gap-3">

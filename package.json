@@ -8,14 +8,17 @@
   "desktopName": "bp-manager.desktop",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/images-copy.mjs && next build",
     "start": "next start",
     "test": "node tests/logScan.test.mjs && node tests/quality.test.mjs",
     "data:update": "node scripts/data-update.mjs",
     "electron:dev": "electron .",
-    "electron:build": "next build && electron-builder",
-    "dist:win": "next build && electron-builder --win",
-    "dist:linux": "next build && electron-builder --linux"
+    "electron:build": "node scripts/images-copy.mjs && next build && electron-builder",
+    "dist:win": "node scripts/images-copy.mjs && next build && electron-builder --win",
+    "dist:linux": "node scripts/images-copy.mjs && next build && electron-builder --linux",
+    "images:fetch": "node scripts/images-fetch.mjs",
+    "images:copy": "node scripts/images-copy.mjs",
+    "mining:update": "node scripts/mining-update.mjs"
   },
   "build": {
     "appId": "com.k.bpmanager",
@@ -31,11 +34,15 @@
       "package.json"
     ],
     "win": {
-      "target": ["nsis"],
+      "target": [
+        "nsis"
+      ],
       "icon": "build/icon.png"
     },
     "linux": {
-      "target": ["AppImage"],
+      "target": [
+        "AppImage"
+      ],
       "category": "Utility",
       "icon": "build/icons",
       "executableName": "bp-manager",

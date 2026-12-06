@@ -13,6 +13,7 @@ type UiState = {
   sort: SortMode;
   page: number;
   material: string | null; // materials tab selection / blueprint filter by material
+  showMine: boolean; // materials tab: show "Where to mine this material"
   qualities: Record<string, number[]>; // per blueprint id, per slot
   quantity: number;
   setTab: (tab: string) => void;
@@ -24,6 +25,7 @@ type UiState = {
   setSort: (s: SortMode) => void;
   setPage: (p: number) => void;
   setMaterial: (m: string | null) => void;
+  setShowMine: (on: boolean) => void;
   clearFilters: () => void;
   setQuality: (id: string, slot: number, q: number, slots: number) => void;
   setAllQualities: (id: string, q: number, slots: number) => void;
@@ -40,6 +42,7 @@ export const useUi = create<UiState>()((set) => ({
   sort: "name",
   page: 0,
   material: null,
+  showMine: false,
   qualities: {},
   quantity: 1,
   setTab: (tab) => set({ tab }),
@@ -51,6 +54,7 @@ export const useUi = create<UiState>()((set) => ({
   setSort: (sort) => set({ sort, page: 0 }),
   setPage: (page) => set({ page }),
   setMaterial: (material) => set({ material, page: 0 }),
+  setShowMine: (showMine) => set({ showMine }),
   clearFilters: () => set({ search: "", groups: [], show: { owned: false, missing: false, wanted: false }, size: null, material: null, page: 0 }),
   setQuality: (id, slot, q, slots) =>
     set((s) => {

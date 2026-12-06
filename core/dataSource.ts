@@ -1,6 +1,6 @@
 // Data-source layer: the only place the app reads reference data from.
 // reference (data/current.ts → data/<version>/blueprints.json) + data/user-overrides.json → catalog.
-import ref, { DATA_VERSION } from "../data/current";
+import ref, { DATA_VERSION, IMAGE_MANIFEST, MINING } from "../data/current";
 import overridesJson from "../data/user-overrides.json";
 import type { Blueprint, Material, RefData, UserOverrides } from "./schema.ts";
 import { buildIndex } from "./match.ts";
@@ -61,3 +61,43 @@ export const GROUPS: Group[] = [
 export const groupOf = (type: string): Group => GROUPS.find((g) => g.test(type)) ?? GROUPS[GROUPS.length - 1];
 /** "Arms (Armor)" → "Arms" for sub-section headers. */
 export const subLabel = (type: string) => type.replace(/\s*\((armor)\)\s*/i, "").trim();
+
+// ---- Bundled item pictures (build-time, no network at runtime) ----
+export type BundledImage = { id: string; file: string; source: string; sourceKind?: string; fallback?: boolean };
+export const ITEM_IMAGES = new Map<string, BundledImage>(
+  ((IMAGE_MANIFEST as { images?: BundledImage[] }).images ?? []).map((im) => [im.id, im]),
+);
+export function bundledImage(id: string): string | null {
+  const rec = ITEM_IMAGES.get(id);
+  return rec ? `items/${VERSION}/${rec.file}` : null;
+}
+
+// ---- Mining locations (wiki commodities API, versioned) ----
+export type MineLocation = {
+  system: string;
+  body: string;
+  bodyType: string | null;
+  parent: string | null;
+  occurrence: number | null;
+  spawn: number | null;
+  methods: string[];
+  deposit: string | null;
+};
+export type MineMaterial = {
+  name: string;
+  rawName: string | null;
+  methods: string[];
+  locations: MineLocation[];
+};
+type MiningFile = {
+  source?: string;
+  sourceNote?: string;
+  counts?: { materials?: number; withLocations?: number; withPercents?: number };
+  aliases?: Record<string, string>;
+  materials?: Record<string, MineMaterial>;
+};
+export const MINING_DATA = MINING as MiningFile;
+export function miningFor(name: string): MineMaterial | null {
+  const key = MINING_DATA.aliases?.[name] || name;
+  return MINING_DATA.materials?.[key] ?? null;
+}
