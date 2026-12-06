@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fabrication Kiosk look: deep teal glass, faint grid, thin cyan outlines, gold active states. */
+body {
+  background: radial-gradient(ellipse 90% 70% at 50% 30%, #0e2326 0%, #061012 75%);
+  letter-spacing: 0.005em;
+}
+
+.kiosk-grid {
+  background-color: rgba(10, 26, 29, 0.85);
+  background-image: linear-gradient(rgba(111, 211, 196, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 211, 196, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.frame {
+  border: 1px solid rgba(111, 211, 196, 0.22);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6) inset, 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.hairline {
+  border: 1px solid rgba(111, 211, 196, 0.18);
+}
+
+.cond {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+.kbtn {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(111, 211, 196, 0.28);
+  background: rgba(20, 48, 47, 0.55);
+  color: #b9d3cf;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.kbtn:hover {
+  background: rgba(40, 84, 80, 0.7);
+  color: #e6fffa;
+}
+.kbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.kbtn-gold {
+  border-color: rgba(226, 198, 74, 0.75);
+  color: #e2c64a;
+  background: rgba(60, 52, 14, 0.25);
+}
+.kbtn-gold:hover {
+  background: rgba(226, 198, 74, 0.15);
+  color: #ffe98a;
+}
+.tab-active {
+  background: linear-gradient(180deg, #e4cb52 0%, #c9ad35 100%);
+  color: #10180f;
+  border-color: #e9d46a;
+}
+
+.section-bar {
+  background: linear-gradient(90deg, rgba(40, 92, 88, 0.55) 0%, rgba(20, 48, 47, 0.35) 70%, transparent 100%);
+  border-left: 2px solid #6fd3c4;
+}
+.slot-bar {
+  background: linear-gradient(90deg, rgba(28, 58, 56, 0.8) 0%, rgba(14, 32, 36, 0.4) 100%);
+  border-left: 2px solid rgba(240, 138, 44, 0.8);
+}
+
+.tile {
+  background: linear-gradient(180deg, rgba(22, 44, 46, 0.85) 0%, rgba(12, 28, 30, 0.85) 100%);
+  border: 1px solid rgba(111, 211, 196, 0.16);
+}
+.tile:hover {
+  border-color: rgba(159, 240, 226, 0.6);
+  box-shadow: 0 0 12px rgba(111, 211, 196, 0.18);
+}
+.tile-selected {
+  border-color: #e2c64a !important;
+  box-shadow: 0 0 14px rgba(226, 198, 74, 0.25);
+}
+
+input[type="range"].qslider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8a3a20 0%, #6fd3c4 50%, #e2c64a 100%);
+  outline: none;
+}
+input[type="range"].qslider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 14px;
+  background: #e6fffa;
+  border: 1px solid #0a1a1d;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b5552;
+  border-radius: 3px;
+}

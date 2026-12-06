@@ -1,0 +1,6 @@
+{
+  "$comment": "Your own additions and fixes, merged on top of data/<version>/blueprints.json. Never overwritten by npm run data:update. See README 'How to add a blueprint'.",
+  "blueprints": [],
+  "patch": {},
+  "hide": []
+}

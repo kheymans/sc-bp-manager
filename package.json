@@ -1,0 +1,74 @@
+{
+  "name": "bp-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Star Citizen blueprint manager: owned blueprints from the game log, materials and quality effects",
+  "author": "K",
+  "main": "electron/main.js",
+  "desktopName": "bp-manager.desktop",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node tests/logScan.test.mjs && node tests/quality.test.mjs",
+    "data:update": "node scripts/data-update.mjs",
+    "electron:dev": "electron .",
+    "electron:build": "next build && electron-builder",
+    "dist:win": "next build && electron-builder --win",
+    "dist:linux": "next build && electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.k.bpmanager",
+    "productName": "BP Manager",
+    "icon": "build/icon.png",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": false,
+    "files": [
+      "electron/**/*",
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Utility",
+      "icon": "build/icons",
+      "executableName": "bp-manager",
+      "desktop": {
+        "Name": "BP Manager",
+        "Icon": "bp-manager",
+        "StartupWMClass": "bp-manager"
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.1.0",
+    "@fontsource/barlow": "^5.1.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.0",
+    "lucide-react": "^0.460.0",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.0"
+  }
+}
