@@ -52,7 +52,7 @@ export function WantedShopping() {
   if (!wanted.length) return <EmptyState text="Your wanted list is empty" />;
   const lines = shoppingList(wanted.map((b) => ({ blueprint: b, quantity: 1, qualities: qualities[b.id] })));
   const copy = async () => {
-    await navigator.clipboard.writeText(shoppingText(lines, "BP Manager — wanted blueprints, materials for one of each"));
+    await navigator.clipboard.writeText(shoppingText(lines, "SC-BP Manager — wanted blueprints, materials for one of each"));
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };

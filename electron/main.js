@@ -1,12 +1,22 @@
+// Wayland (and Chromium) match the window to a .desktop file via app_id /
+// CHROME_DESKTOP. This must be set BEFORE requiring electron, otherwise Plasma
+// looks for "BP Manager.desktop" (from productName) and shows the default icon.
+process.env.CHROME_DESKTOP = "bp-manager.desktop";
+
 const { app, BrowserWindow, ipcMain, dialog, Menu, shell } = require("electron");
 const path = require("path");
 const fs = require("fs");
 const os = require("os");
 const readline = require("readline");
 
-const APP_NAME = "BP Manager";
-// Same data folder in dev and in the AppImage: ~/.config/bp-manager
+// Visible window / header title. Internal ids stay "bp-manager".
+const APP_NAME = "SC-BP Manager";
+// Keep userData at ~/.config/bp-manager even if the visible name changes.
 app.setPath("userData", path.join(app.getPath("appData"), "bp-manager"));
+if (process.platform === "linux") {
+  if (typeof app.setDesktopName === "function") app.setDesktopName("bp-manager.desktop");
+  app.commandLine.appendSwitch("class", "bp-manager");
+}
 
 function createWindow() {
   const iconPath = path.join(__dirname, "icon.png");
@@ -247,10 +257,6 @@ ipcMain.handle("log-stat", (_e, logPath) => {
     return null;
   }
 });
-
-if (process.platform === "linux" && typeof app.setDesktopName === "function") {
-  app.setDesktopName("bp-manager.desktop");
-}
 
 app.whenReady().then(createWindow);
 

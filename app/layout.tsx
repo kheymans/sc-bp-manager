@@ -7,7 +7,7 @@ import "@fontsource/barlow/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BP Manager",
+  title: "SC-BP Manager",
   description: "Star Citizen blueprints: what you own, materials and quality effects",
 };
 

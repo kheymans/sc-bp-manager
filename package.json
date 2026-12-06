@@ -22,7 +22,7 @@
   },
   "build": {
     "appId": "com.k.bpmanager",
-    "productName": "BP Manager",
+    "productName": "SC-BP Manager",
     "icon": "build/icon.png",
     "directories": {
       "output": "dist"
@@ -47,7 +47,7 @@
       "icon": "build/icons",
       "executableName": "bp-manager",
       "desktop": {
-        "Name": "BP Manager",
+        "Name": "SC-BP Manager",
         "Icon": "bp-manager",
         "StartupWMClass": "bp-manager"
       }

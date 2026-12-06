@@ -27,7 +27,7 @@ export default function Home() {
       <div className="frame kiosk-grid flex-1 min-h-0 flex flex-col rounded-[10px] overflow-hidden">
         <header className="flex items-center gap-4 px-4 h-11 border-b border-line/40 bg-ink/40 shrink-0">
           <h1 className="cond italic text-[17px] tracking-wide text-fog">
-            <span className="text-gold not-italic font-semibold">BP MANAGER</span>
+            <span className="text-gold not-italic font-semibold">SC-BP MANAGER</span>
             <span className="text-fog/60"> //{def.label.toUpperCase()}</span>
           </h1>
           <div className="cond text-[13px] text-fog/60 flex gap-3">

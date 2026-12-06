@@ -10,7 +10,7 @@ import { LogsTab } from "@/features/logs/components/LogsTab";
 
 export type TabDef = {
   id: string;
-  label: string; // shown in the title "BP MANAGER //LABEL" and as tooltip
+  label: string; // shown in the title "SC-BP MANAGER //LABEL" and as tooltip
   icon: LucideIcon;
   topTab?: boolean; // also shown as BLUEPRINTS / MATERIALS style tab above the list
   List: ComponentType;
