@@ -3118,6 +3118,15 @@
       "bytes": 10308
     },
     {
+      "id": "40e0d74b-2449-4102-a856-514c4c62400b",
+      "file": "40e0d74b-2449-4102-a856-514c4c62400b.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 2066,
+      "note": "RN-7s kiosk crop (fuel nozzles share this in-game icon)"
+    },
+    {
       "id": "410c4762-383c-4d52-a8ee-89c38c13219f",
       "file": "410c4762-383c-4d52-a8ee-89c38c13219f.webp",
       "source": "https://media.starcitizen.tools/thumb/6/63/Aves_Core_-_In-game_SCT_logo.jpg/600px-Aves_Core_-_In-game_SCT_logo.jpg.webp?68gy7",
@@ -3897,6 +3906,15 @@
       "sourceKind": "wiki-api",
       "fallback": false,
       "bytes": 10322
+    },
+    {
+      "id": "52d84acb-6817-4fed-8741-e85ddba302cc",
+      "file": "52d84acb-6817-4fed-8741-e85ddba302cc.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 2066,
+      "note": "RN-7s kiosk crop (fuel nozzles share this in-game icon)"
     },
     {
       "id": "53111a1d-adeb-4075-ae74-b56436ee1159",
@@ -4892,6 +4910,15 @@
       "bytes": 21968
     },
     {
+      "id": "69b3ab1d-034c-4432-b8fb-099f19a3680d",
+      "file": "69b3ab1d-034c-4432-b8fb-099f19a3680d.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 15980,
+      "note": "shared mining-module kiosk icon (all modules use this in-game icon); crop C"
+    },
+    {
       "id": "6a1efd21-fc94-485e-8be4-faae0f9eb51f",
       "file": "6a1efd21-fc94-485e-8be4-faae0f9eb51f.webp",
       "source": "https://media.starcitizen.tools/thumb/4/43/A03_scorched.png/640px-A03_scorched.png.webp?i7vz7",
@@ -5020,6 +5047,14 @@
       "bytes": 9718
     },
     {
+      "id": "6d1117b4-6bc0-4279-acfc-a675da2dad3d",
+      "file": "6d1117b4-6bc0-4279-acfc-a675da2dad3d.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": false,
+      "bytes": 2066
+    },
+    {
       "id": "6d31f8ce-144b-4847-8dc8-42435444fe62",
       "file": "6d31f8ce-144b-4847-8dc8-42435444fe62.webp",
       "source": "https://cdn.star-citizen.wiki/images/6/6f/Inquisitor_Arms_Dark_Green.jpg",
@@ -5106,6 +5141,15 @@
       "sourceKind": "wiki-api",
       "fallback": false,
       "bytes": 7176
+    },
+    {
+      "id": "6f0487ce-1696-4b62-abb4-587d30d0e6da",
+      "file": "6f0487ce-1696-4b62-abb4-587d30d0e6da.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 2066,
+      "note": "RN-7s kiosk crop (fuel nozzles share this in-game icon)"
     },
     {
       "id": "6f20938c-0aec-4653-9c6d-2aaae742aa04",
@@ -6647,6 +6691,15 @@
       "bytes": 8252
     },
     {
+      "id": "8c60d61b-9c97-4f85-b41a-aa0d7960dfbf",
+      "file": "8c60d61b-9c97-4f85-b41a-aa0d7960dfbf.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 15980,
+      "note": "shared mining-module kiosk icon (all modules use this in-game icon); crop C"
+    },
+    {
       "id": "8cc9c904-7a88-4653-8300-421b4de4e8c5",
       "file": "8cc9c904-7a88-4653-8300-421b4de4e8c5.webp",
       "source": "https://media.starcitizen.tools/thumb/8/89/Pyroburst.png/600px-Pyroburst.png.webp?ccpgc",
@@ -7112,6 +7165,15 @@
       "bytes": 9576
     },
     {
+      "id": "96566b51-4fed-4711-ae6e-9565f54a1ffa",
+      "file": "96566b51-4fed-4711-ae6e-9565f54a1ffa.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 2066,
+      "note": "RN-7s kiosk crop (fuel nozzles share this in-game icon)"
+    },
+    {
       "id": "967eaa7e-dc4e-4121-b40a-ac9181cc83a5",
       "file": "967eaa7e-dc4e-4121-b40a-ac9181cc83a5.webp",
       "source": "https://media.starcitizen.tools/thumb/f/fc/PAB-1_Core_Grey_-_In-game_SCT_logo.jpg/640px-PAB-1_Core_Grey_-_In-game_SCT_logo.jpg.webp?gwog0",
@@ -7239,6 +7301,15 @@
       "sourceKind": "wiki-api",
       "fallback": false,
       "bytes": 8282
+    },
+    {
+      "id": "990aa98f-0674-466f-9875-113d414d690b",
+      "file": "990aa98f-0674-466f-9875-113d414d690b.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 2066,
+      "note": "RN-7s kiosk crop (fuel nozzles share this in-game icon)"
     },
     {
       "id": "996096f0-f0a0-4eaa-9b8d-f123d3924219",
@@ -9179,6 +9250,15 @@
       "bytes": 6918
     },
     {
+      "id": "c2d44927-b79d-4d43-b46e-274d16cf6b2d",
+      "file": "c2d44927-b79d-4d43-b46e-274d16cf6b2d.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": false,
+      "bytes": 2440,
+      "note": "kiosk crop K"
+    },
+    {
       "id": "c307d42e-24ad-4001-a3df-aa7fc3a604f9",
       "file": "c307d42e-24ad-4001-a3df-aa7fc3a604f9.webp",
       "source": "https://media.starcitizen.tools/thumb/3/39/NovikovPatina.png/640px-NovikovPatina.png.webp?h4e2l",
@@ -10382,6 +10462,15 @@
       "bytes": 8960
     },
     {
+      "id": "dbe5c153-2149-4843-9b03-297f3e66d092",
+      "file": "dbe5c153-2149-4843-9b03-297f3e66d092.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 2066,
+      "note": "RN-7s kiosk crop (fuel nozzles share this in-game icon)"
+    },
+    {
       "id": "dbecb53a-9eaa-4f11-acd3-54690d502fe9",
       "file": "dbecb53a-9eaa-4f11-acd3-54690d502fe9.webp",
       "source": "https://cstone.space/uifimages/15074483-7839-4581-a257-e8a367bf81b2.png",
@@ -10428,6 +10517,15 @@
       "sourceKind": "wiki-api",
       "fallback": false,
       "bytes": 35266
+    },
+    {
+      "id": "dc671104-f50a-41df-b922-e4d529c6ced7",
+      "file": "dc671104-f50a-41df-b922-e4d529c6ced7.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": false,
+      "bytes": 2422,
+      "note": "kiosk crop J"
     },
     {
       "id": "dc8bec1e-959f-4ed4-a3cb-3ca6eb4259a2",
@@ -12108,6 +12206,15 @@
       "bytes": 10288
     },
     {
+      "id": "ff1d331e-dfb1-4864-8755-cbf187be5ae3",
+      "file": "ff1d331e-dfb1-4864-8755-cbf187be5ae3.webp",
+      "source": "in-game kiosk screenshot",
+      "sourceKind": "kiosk",
+      "fallback": true,
+      "bytes": 2066,
+      "note": "RN-7s kiosk crop (fuel nozzles share this in-game icon)"
+    },
+    {
       "id": "ff1f92c2-04d7-43ab-95ce-9dbf2fc51a97",
       "file": "ff1f92c2-04d7-43ab-95ce-9dbf2fc51a97.webp",
       "source": "https://cstone.space/uifimages/f9c95695-1aff-4963-8432-f43fe65249be.png",
@@ -12197,11 +12304,6 @@
       "type": "Radar"
     },
     {
-      "id": "40e0d74b-2449-4102-a856-514c4c62400b",
-      "name": "Bendix",
-      "type": "Docking Collar"
-    },
-    {
       "id": "8a4f43a8-5f3d-4557-9756-01e1e77fbc2c",
       "name": "BP_CRAFT_RADR_GNRP_S03_Idris_TEMP",
       "type": "Radar"
@@ -12267,11 +12369,6 @@
       "type": "Weapon Attachment"
     },
     {
-      "id": "69b3ab1d-034c-4432-b8fb-099f19a3680d",
-      "name": "Deluge Module",
-      "type": "Mining Modifier"
-    },
-    {
       "id": "bb511044-6590-4e19-b077-a347cad104fa",
       "name": "Deterrent",
       "type": "Shield"
@@ -12305,11 +12402,6 @@
       "id": "0807598f-b433-4d37-9bca-667d10715ad6",
       "name": "Exotherm",
       "type": "Cooler"
-    },
-    {
-      "id": "ff1d331e-dfb1-4864-8755-cbf187be5ae3",
-      "name": "Ezra",
-      "type": "Docking Collar"
     },
     {
       "id": "95462935-01f4-433e-ba74-05ab58884667",
@@ -12357,16 +12449,6 @@
       "type": "Shield"
     },
     {
-      "id": "dc671104-f50a-41df-b922-e4d529c6ced7",
-      "name": "GOLEM MC-4 Ore Pod",
-      "type": "Container"
-    },
-    {
-      "id": "96566b51-4fed-4711-ae6e-9565f54a1ffa",
-      "name": "Harkin",
-      "type": "Docking Collar"
-    },
-    {
       "id": "b4160c11-75f9-4699-8aab-7b21abf75bc6",
       "name": "Hart Scraper Module",
       "type": "Salvage Modifier"
@@ -12397,11 +12479,6 @@
       "type": "Radar"
     },
     {
-      "id": "dbe5c153-2149-4843-9b03-297f3e66d092",
-      "name": "Lindstrom",
-      "type": "Docking Collar"
-    },
-    {
       "id": "d5d935b0-4c87-4555-a171-382ff6a0b6ad",
       "name": "Main Powerplant",
       "type": "Power Plant"
@@ -12412,11 +12489,6 @@
       "type": "Power Plant"
     },
     {
-      "id": "990aa98f-0674-466f-9875-113d414d690b",
-      "name": "Marlin",
-      "type": "Docking Collar"
-    },
-    {
       "id": "c9c67e69-063a-4d28-a156-d5809776ee22",
       "name": "Metamaterial Test #146",
       "type": "Misc"
@@ -12425,11 +12497,6 @@
       "id": "d31e71e2-38f1-4773-8c4f-2507ca0470db",
       "name": "Metamaterial Test #152",
       "type": "Misc"
-    },
-    {
-      "id": "c2d44927-b79d-4d43-b46e-274d16cf6b2d",
-      "name": "MISC Enhanced Ore Pod",
-      "type": "Container"
     },
     {
       "id": "fdb77585-2af6-4ee7-b603-e5116618b966",
@@ -12457,11 +12524,6 @@
       "type": "Helmet (Armor)"
     },
     {
-      "id": "6f0487ce-1696-4b62-abb4-587d30d0e6da",
-      "name": "Norfield",
-      "type": "Docking Collar"
-    },
-    {
       "id": "ed4c4f20-e86f-4f06-b505-5b844b7aa81f",
       "name": "Observer-Go",
       "type": "Radar"
@@ -12475,11 +12537,6 @@
       "id": "a5c0a4e4-c03f-4df9-b9d2-cf99cd546c21",
       "name": "Observer-Max",
       "type": "Radar"
-    },
-    {
-      "id": "8c60d61b-9c97-4f85-b41a-aa0d7960dfbf",
-      "name": "Overrun Module",
-      "type": "Mining Modifier"
     },
     {
       "id": "9af3aa87-0ce2-497f-8801-01e8ef88f8a0",
@@ -12515,11 +12572,6 @@
       "id": "d2a37afa-b525-481d-bb45-010727408ca1",
       "name": "Resolu",
       "type": "Radar"
-    },
-    {
-      "id": "6d1117b4-6bc0-4279-acfc-a675da2dad3d",
-      "name": "RN-7s",
-      "type": "Docking Collar"
     },
     {
       "id": "a8d56e5d-c811-4441-b939-fee90c2e56dc",
@@ -12682,11 +12734,6 @@
       "type": "Radar"
     },
     {
-      "id": "52d84acb-6817-4fed-8741-e85ddba302cc",
-      "name": "Torrez",
-      "type": "Docking Collar"
-    },
-    {
       "id": "97ad7b96-cacf-42bd-b4ff-6c2da37e549e",
       "name": "Tripledown Pistol Magazine (12 Cap)",
       "type": "Weapon Attachment"
@@ -12750,12 +12797,13 @@
     "family": 0,
     "uex": 0,
     "rsi": 0,
-    "failed": 120,
-    "bundled": 1513,
+    "kiosk": 12,
+    "failed": 0,
+    "bundled": 1525,
     "wiki": 1475,
-    "other": 18,
-    "fallbacks": 30,
-    "none": 120,
-    "bytes": 22801186
+    "other": 30,
+    "fallbacks": 39,
+    "none": 108,
+    "bytes": 22854536
   }
 }

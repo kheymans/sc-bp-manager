@@ -55,7 +55,49 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
-    }
+    },
+    "extraFiles": [
+      {
+        "from": "build/icons/16x16.png",
+        "to": "usr/share/icons/hicolor/16x16/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/22x22.png",
+        "to": "usr/share/icons/hicolor/22x22/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/24x24.png",
+        "to": "usr/share/icons/hicolor/24x24/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/32x32.png",
+        "to": "usr/share/icons/hicolor/32x32/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/48x48.png",
+        "to": "usr/share/icons/hicolor/48x48/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/64x64.png",
+        "to": "usr/share/icons/hicolor/64x64/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/96x96.png",
+        "to": "usr/share/icons/hicolor/96x96/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/128x128.png",
+        "to": "usr/share/icons/hicolor/128x128/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/256x256.png",
+        "to": "usr/share/icons/hicolor/256x256/apps/bp-manager.png"
+      },
+      {
+        "from": "build/icons/512x512.png",
+        "to": "usr/share/icons/hicolor/512x512/apps/bp-manager.png"
+      }
+    ]
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.1.0",

@@ -9,6 +9,7 @@ const APP_NAME = "BP Manager";
 app.setPath("userData", path.join(app.getPath("appData"), "bp-manager"));
 
 function createWindow() {
+  const iconPath = path.join(__dirname, "icon.png");
   const win = new BrowserWindow({
     width: 1500,
     height: 950,
@@ -17,13 +18,16 @@ function createWindow() {
     backgroundColor: "#071315",
     title: APP_NAME,
     autoHideMenuBar: true,
-    icon: process.platform === "linux" ? path.join(__dirname, "icon.png") : undefined,
+    icon: iconPath,
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
       preload: path.join(__dirname, "preload.js"),
     },
   });
+  if (fs.existsSync(iconPath)) {
+    try { win.setIcon(iconPath); } catch (_) {}
+  }
 
   // Hide File/Edit/View/Window/Help, but keep a hidden Edit menu so Ctrl+C/V/X/A still work in inputs.
   Menu.setApplicationMenu(
