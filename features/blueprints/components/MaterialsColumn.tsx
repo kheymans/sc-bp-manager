@@ -1,10 +1,12 @@
 "use client";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { Minus, Plus } from "lucide-react";
 import type { Blueprint } from "@/core/schema";
 import { formatQty, Q_BEST, Q_MAX, Q_MIN, Q_STOCK, Q_WORST } from "@/core/quality";
 import { useUi } from "@/core/uiStore";
 import { KButton } from "@/components/kiosk";
+import { MineLocations } from "@/features/materials/components/MineLocations";
 
 const PRESETS = [
   { label: "Stock (Q500)", q: 500 },
@@ -26,6 +28,11 @@ export function MaterialsColumn({ b }: { b: Blueprint }) {
   const { setQuality, setAllQualities, quantity, setQuantity } = useUi();
   const n = b.slots.length;
   const allSame = qualities.every((q) => q === qualities[0]);
+  const [mineSlot, setMineSlot] = useState<number | null>(null);
+  useEffect(() => { setMineSlot(null); }, [b.id]);
+  const mined = mineSlot != null ? b.slots[mineSlot] : undefined;
+
+  const toggleMine = (i: number) => setMineSlot((cur) => (cur === i ? null : i));
 
   return (
     <div className="h-full flex flex-col min-h-0">
@@ -68,8 +75,17 @@ export function MaterialsColumn({ b }: { b: Blueprint }) {
           const affects = s.mods.map((m) => m.label);
           const unknown = s.mods.filter((m) => !m.segs).map((m) => m.label);
           const belowMin = s.minQ != null && q < s.minQ;
+          const selected = mineSlot === i;
           return (
-            <div key={`${s.name}-${i}`}>
+            <div
+              key={`${s.name}-${i}`}
+              onClick={() => toggleMine(i)}
+              className={clsx(
+                "cursor-pointer",
+                selected && "outline outline-1 outline-[#e2c64a] shadow-[0_0_12px_rgba(226,198,74,0.22)]",
+              )}
+              title={`Where to mine ${s.material}`}
+            >
               <div className="slot-bar flex items-baseline gap-2 px-2 py-[3px]">
                 <span className="cond uppercase text-[14px] tracking-wide text-amber">{s.name}</span>
                 <span className={clsx("cond text-[11.5px] truncate", unknown.length ? "text-amber/80" : "text-teal/80")}>
@@ -77,7 +93,7 @@ export function MaterialsColumn({ b }: { b: Blueprint }) {
                   {unknown.length ? " · effect not published" : ""}
                 </span>
               </div>
-              <div className="flex items-center gap-2 px-2 py-2 bg-deep/60 border-x border-b border-line/30">
+              <div className={clsx("flex items-center gap-2 px-2 py-2 border-x border-b border-line/30", selected ? "bg-bar/50" : "bg-deep/60")}>
                 <span className="w-7 h-7 shrink-0 flex items-center justify-center bg-amber/15 border border-amber/40 cond text-[11px] text-amber">
                   {s.material.slice(0, 2).toUpperCase()}
                 </span>
@@ -88,7 +104,7 @@ export function MaterialsColumn({ b }: { b: Blueprint }) {
                     {s.minQ != null && s.minQ > 1 ? ` · min Q${s.minQ}` : ""}
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 w-[46%]">
+                <div className="flex items-center gap-1.5 w-[46%]" onClick={(e) => e.stopPropagation()}>
                   <span className="cond text-[12px] text-fog/60">Q</span>
                   <input
                     type="range"
@@ -112,6 +128,12 @@ export function MaterialsColumn({ b }: { b: Blueprint }) {
           );
         })}
       </div>
+
+      {mined && (
+        <div className="shrink-0 pt-2 border-t border-line/40">
+          <MineLocations name={mined.material} onClose={() => setMineSlot(null)} className="mb-0" />
+        </div>
+      )}
     </div>
   );
 }
